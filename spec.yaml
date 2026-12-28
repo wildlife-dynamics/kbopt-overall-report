@@ -50,10 +50,9 @@ requirements:
     channel: https://repo.prefix.dev/ecoscope-workflows-custom/
 
   # Nest status rules, species names and colours, the KBOPT boundaries, logo and Word template.
-  # Until 1.0.0 is published this comes from a local build (kbopt repo, publish/recipes).
   - name: ecoscope-workflows-ext-kbopt
     version: "1.0.0.*"
-    channel: file:///tmp/ecoscope-workflows-custom/release/artifacts/
+    channel: https://repo.prefix.dev/ecoscope-workflows-custom/
 
   # ext-custom needs pydeck 0.9.2, which only conda-forge has.
   - name: pydeck
