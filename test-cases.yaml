@@ -1,82 +1,54 @@
-all-grouper:
-  name: All Grouper
-  description: A demonstration of a workflow with no grouping.
+# Test cases for dev/pytest-cli.sh.
+#
+# mock: offline, no EarthRanger. Made-up nests and patrols (dev/mock-io, built by
+# dev/fixtures/build_mock_fixtures.py): 70 nests in Naboisho and 24 in Mara Triangle, checked from
+# April to December 2026, and October 2026 patrols in Naboisho only, so Mara Triangle shows the
+# empty patrol maps. CI runs this case only (--mock-only); the README pictures come from it.
+#
+# wildlife-dynamics: a live run against the Wildlife Dynamics test EarthRanger, through a
+# connection named "Wildlife Dynamics". Its nest_id and nest_check events sit mostly in 2023-2024,
+# in Naboisho and Olkinyei Conservancy (not one of the four areas, so only Naboisho gets a
+# view); it has no patrols then, so the patrol maps show only the area outline. Needs the connection, so CI never runs it.
+mock:
+  name: Mock data
+  description: >-
+    Offline run on made-up nests and patrols in Naboisho and Mara Triangle, October to December
+    2026.
+  mock_io: true
   params:
     workflow_details:
-      description: ""
-      name: collared_lions
-    groupers:
-      groupers: []
+      name: KBOPT nest monitoring, synthetic data
+      description: Made-up nests and patrols, Q4 2026
+    time_range:
+      since: '2026-10-01T00:00:00+03:00'
+      until: '2026-12-31T23:59:59+03:00'
+      timezone:
+        label: Africa/Nairobi (UTC+03:00)
+        tzCode: Africa/Nairobi
+        name: (UTC+03:00) Nairobi
+        utc: +03:00
     er_client_name:
       data_source:
-        name: lg
-    base_map_defs:
-      base_maps:
-        - url: >-
-            https://server.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}
-          opacity: 1
-          max_zoom: 20
-        - url: >-
-            https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}
-          opacity: 0.15
-          max_zoom: 20
-    subject_traj:
-      trajectory_segment_filter:
-        min_length_meters: 0.001
-        max_length_meters: 5000
-        min_time_secs: 1
-        max_time_secs: 21600
-        min_speed_kmhr: 0.01
-        max_speed_kmhr: 20
-    td:
-      auto_scale_or_custom_cell_size:
-        auto_scale_or_custom: Auto-scale
-      max_speed_factor: 1.05
-      expansion_factor: 1.05
-    time_range:
-      since: "2008-08-01T12:22:00.000Z"
-      until: "2013-01-20T12:22:00.000Z"
-    subject_obs:
-      subject_group_name: elephants
+        name: mock
 
-value-grouper:
-  name: Value Grouper
-  description: A demonstration of a workflow grouped by a value.
+wildlife-dynamics:
+  name: Wildlife Dynamics, Q4 2023
+  description: >-
+    Live run on the Wildlife Dynamics test instance's nest checks, October to December 2023, in
+    Naboisho.
+  mock_io: false
   params:
     workflow_details:
-      description: ""
-      name: collared_lions
-    groupers:
-      groupers:
-        - subject_name
+      name: KBOPT nest monitoring, Q4 2023
+      description: Wildlife Dynamics test data
+    time_range:
+      since: '2023-10-01T00:00:00+03:00'
+      until: '2023-12-31T23:59:59+03:00'
+      timezone:
+        label: Africa/Nairobi (UTC+03:00)
+        tzCode: Africa/Nairobi
+        name: (UTC+03:00) Nairobi
+        utc: +03:00
     er_client_name:
       data_source:
-        name: lg
-    base_map_defs:
-      base_maps:
-        - url: >-
-            https://server.arcgisonline.com/arcgis/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}
-          opacity: 1
-          max_zoom: 20
-        - url: >-
-            https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}
-          opacity: 0.15
-          max_zoom: 20
-    subject_traj:
-      trajectory_segment_filter:
-        min_length_meters: 0.001
-        max_length_meters: 5000
-        min_time_secs: 1
-        max_time_secs: 21600
-        min_speed_kmhr: 0.01
-        max_speed_kmhr: 20
-    td:
-      auto_scale_or_custom_cell_size:
-        auto_scale_or_custom: Auto-scale
-      max_speed_factor: 1.05
-      expansion_factor: 1.05
-    time_range:
-      since: "2008-08-01T12:22:00.000Z"
-      until: "2013-01-20T12:22:00.000Z"
-    subject_obs:
-      subject_group_name: elephants
+        name: Wildlife Dynamics

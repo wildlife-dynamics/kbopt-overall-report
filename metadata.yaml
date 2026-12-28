@@ -1,21 +1,10 @@
-name:  # Title Case, e.g. "My Ecoscope Workflow Template"
-
-# at least one author is required
+name: KBOPT Nest Monitoring Report
 author:
-  - name: ""
-    organization: ""
-    email: ""
+  - name: Tevin Temu
+    organization: Wildlife Dynamics
+    email: tevin@wildlifedynamics.com
 
-description: # A short description
-
-# todo: add example
-theory: "" # optional
-
-# todo: add example
-output_comment: "" # optional
-
-# optional
-# example
-# citation: 
-#   - Wu, Y. et al. (2025). "Monitoring elephant spatial patterns with Ecoscope workflows."
-citation: [] 
+description: Kenya Bird of Prey Trust's raptor nest monitoring for each area KBOPT works in. Nest status and breeding outcomes come from the nest checks, patrol tracks and coverage from the patrols, and each area gets a dashboard view and its quarterly Word report filled in. Every table can be downloaded as a CSV (the nest tables with latitude and longitude, ready for ArcGIS), every map as a PNG, and each report as a Word document.
+theory: "Each check is placed at its nest's registered location (from the Nest ID event), so a nest and its checks always fall in the same area, whatever the observer's position. A nest's status for the period comes from its checks in the period: Active when a check reports a success, a failure or a breeding attempt in progress, or an unknown outcome; otherwise Destroyed if any check up to the end of the period says so, then Fallen or Inactive from its latest check in the period. Registered nests with no check in the period are counted as identified but not monitored. Patrol tracks are the done patrols' tracks cut to their legs, as in the Patrol Revisitation Grid workflow; coverage is the platform's patrol grid (1 km cells), and effort per ranger sums the distance and time of the track segments inside the area."
+output_comment: "Outputs a 10-widget dashboard with one view per area: four counts (nests identified, nest checks, active nests, monitored inactive nests), active nests by species and outcome, maps of active and inactive nests, patrol tracks and patrol visits per grid cell, and patrol effort by ranger. The Files section lists each area's Word report (<Area>_nest_monitoring_report.docx), the four maps as PNGs and five tables as CSVs."
+citation: []
