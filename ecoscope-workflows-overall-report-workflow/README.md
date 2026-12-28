@@ -5,38 +5,27 @@
 
 ```yaml
 # fingerprint:
-artifacts_sha256_basic: 8a611dc1a7e909463a5fb455df587ab1088716042e6c2a39562efe4aa6c8cd04
-artifacts_sha256_strict: 206573b0e2de5d1ad2596356d6c9c794a76e073c4e65f1fa6f47a9e5b350b19e
+artifacts_sha256_basic: 07dadf58b27f3a315f4ea466cc2da478b41d3ab499211f491a2e579718e777b9
+artifacts_sha256_strict: d0d1a55d8f83d03189e8bb0388b003d9514248fa174b99ede074358849dda0f8
 installed_requirements:
 - channel: https://repo.prefix.dev/ecoscope-workflows/
-  name: ecoscope-workflows-core
-  version: {version: ==0.22.17}
-- channel: https://repo.prefix.dev/ecoscope-workflows/
-  name: ecoscope-workflows-ext-ecoscope
-  version: {version: ==0.22.17}
+  name: ecoscope-platform
+  version: {version: ==2.52.0}
 - channel: https://repo.prefix.dev/ecoscope-workflows-custom/
   name: ecoscope-workflows-ext-custom
-  version: {version: ==0.0.39}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: ecoscope-workflows-ext-ste
-  version: {version: ==0.0.18}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: ecoscope-workflows-ext-mnc
-  version: {version: ==0.0.8}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: ecoscope-workflows-ext-ate
-  version: {version: ==0.0.3}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: ecoscope-workflows-ext-big-life
-  version: {version: ==0.0.8}
-- channel: https://repo.prefix.dev/ecoscope-workflows-custom/
+  version: {version: ==0.4.2}
+- channel: file:///tmp/ecoscope-workflows-custom/release/artifacts/
   name: ecoscope-workflows-ext-kbopt
-  version: {version: ==0.0.8}
-params_sha256: a78e87ef0f7824f1ff0f94f57654d1aa61161d77ea0806d3e0cf3defb2366314
-spec_sha256: 168d3115ff3257636d25dd7e4099c6fc755c37228d6d294d74799e5578be1715
+  version: {version: ==1.0.0}
+- channel: conda-forge
+  name: pydeck
+  version: {version: ==0.9.2}
+params_sha256: cf7b3151a1a16c8b73b7c4d1817f9034ab3eeec787ffe1f3d2d1dcdbf7345075
+spec_sha256: 4bf9e697938945e803b3e7218c020227fcd439a936fa087729f033e6a259bf48
 
 ```
 
 # ecoscope-workflows-overall-report-workflow
 
 ![](graph.png)
+

@@ -18,38 +18,27 @@
       ],
       "type": "object",
       "description": "Add information that will help to differentiate this workflow from another.",
-      "title": "Set Workflow Details"
+      "title": "Workflow Details"
     },
     "time_range": {
       "additionalProperties": false,
       "properties": {
         "since": {
+          "description": "The start time",
           "format": "date-time",
           "title": "Since",
-          "type": "string",
-          "description": "The start time"
+          "type": "string"
         },
         "until": {
+          "description": "The end time",
           "format": "date-time",
           "title": "Until",
-          "type": "string",
-          "description": "The end time"
+          "type": "string"
         },
         "timezone": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/TimezoneInfo"
-            }
-          ],
+          "$ref": "#/$defs/TimezoneInfo",
           "default": null,
           "title": "Timezone"
-        },
-        "time_format": {
-          "default": "%d %b %Y %H:%M:%S",
-          "title": "Time Format",
-          "type": "string",
-          "description": "The time format",
-          "ecoscope:advanced": true
         }
       },
       "required": [
@@ -58,48 +47,80 @@
       ],
       "type": "object",
       "description": "Choose the period of time to analyze.",
-      "title": "Time range"
+      "title": "Time Range"
     },
     "er_client_name": {
       "additionalProperties": false,
       "properties": {
         "data_source": {
           "$ref": "#/$defs/EarthRangerConnection",
-          "title": "",
-          "description": "Select one of your configured data sources."
+          "description": "Select one of your configured data sources.",
+          "title": ""
         }
       },
       "required": [
         "data_source"
       ],
       "type": "object",
-      "title": "Connect to ER"
+      "title": "Data Source"
     },
-    "patrol_traj": {
+    "report_areas": {
       "additionalProperties": false,
       "properties": {
-        "trajectory_segment_filter": {
-          "allOf": [
-            {
-              "$ref": "#/$defs/TrajectorySegmentFilter"
-            }
+        "values": {
+          "default": [
+            "Maasai Mara National Reserve",
+            "Mara Triangle",
+            "Naboisho",
+            "Sand River Area Of Interest"
           ],
-          "default": {
-            "min_length_meters": 0.001,
-            "max_length_meters": 100000,
-            "min_time_secs": 1,
-            "max_time_secs": 172800,
-            "min_speed_kmhr": 0.01,
-            "max_speed_kmhr": 500
+          "description": "The areas to report on. Each gets its own view on the dashboard and its own Word report. Nests and patrols are placed in an area by their location.",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Enarau",
+              "Enoonkishu Conservancy",
+              "Isaaten Conservancy",
+              "Kimana Sanctuary",
+              "Lemek",
+              "Maasai Mara National Reserve",
+              "Maasai Moran Conservation Area",
+              "Mara North",
+              "Mara Triangle",
+              "Mbokishi Conservation Area",
+              "Motorogi",
+              "Naboisho",
+              "Nashulai Conservancy",
+              "Nyakweri Kimintet CA",
+              "Nyakweri Oloirien CA",
+              "Olare Orok",
+              "Olarro North",
+              "Olarro South",
+              "Olchorro Conservancy",
+              "Olderkesi Conservancy",
+              "Olerai",
+              "Olkinyei Conservancy",
+              "Oloisukut",
+              "Oloosekin CA",
+              "Olpua Conservancy",
+              "Pardamat CA",
+              "Proposed Isinya conservancy",
+              "Proposed Muntoroben CA",
+              "Proposed Olderkesi Conservation Area",
+              "Sand River Area Of Interest",
+              "Siana",
+              "Transmara"
+            ]
           },
           "title": " ",
-          "description": "Filter track data by setting limits on track segment length, duration, and speed. Segments outside these bounds are removed, reducing noise and to focus on meaningful movement patterns.",
-          "ecoscope:advanced": true
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1
         }
       },
       "required": [],
       "type": "object",
-      "title": "Trajectory segment filter"
+      "title": "Areas"
     }
   },
   "$defs": {
@@ -143,54 +164,6 @@
       ],
       "title": "EarthRangerConnection",
       "type": "object"
-    },
-    "TrajectorySegmentFilter": {
-      "properties": {
-        "min_length_meters": {
-          "default": 0.001,
-          "ecoscope:advanced": true,
-          "minimum": 0.001,
-          "title": "Minimum Segment Length (Meters)",
-          "type": "number"
-        },
-        "max_length_meters": {
-          "default": 100000,
-          "ecoscope:advanced": true,
-          "exclusiveMinimum": 0.001,
-          "title": "Maximum Segment Length (Meters)",
-          "type": "number"
-        },
-        "min_time_secs": {
-          "default": 1,
-          "ecoscope:advanced": true,
-          "minimum": 1,
-          "title": "Minimum Segment Duration (Seconds)",
-          "type": "number"
-        },
-        "max_time_secs": {
-          "default": 172800,
-          "ecoscope:advanced": true,
-          "exclusiveMinimum": 1,
-          "title": "Maximum Segment Duration (Seconds)",
-          "type": "number"
-        },
-        "min_speed_kmhr": {
-          "default": 0.01,
-          "ecoscope:advanced": true,
-          "exclusiveMinimum": 0.001,
-          "title": "Minimum Segment Speed (Kilometers per Hour)",
-          "type": "number"
-        },
-        "max_speed_kmhr": {
-          "default": 500,
-          "ecoscope:advanced": true,
-          "exclusiveMinimum": 0.001,
-          "title": "Maximum Segment Speed (Kilometers per Hour)",
-          "type": "number"
-        }
-      },
-      "title": "TrajectorySegmentFilter",
-      "type": "object"
     }
   },
   "uiSchema": {
@@ -204,15 +177,14 @@
       "ui:order": [
         "since",
         "until",
-        "timezone",
-        "time_format"
+        "timezone"
       ]
     },
     "ui:order": [
       "workflow_details",
       "time_range",
       "er_client_name",
-      "patrol_traj"
+      "report_areas"
     ]
   },
   "additionalProperties": false
