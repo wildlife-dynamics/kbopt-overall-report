@@ -7,8 +7,8 @@
 #
 # wildlife-dynamics: a live run against the Wildlife Dynamics test EarthRanger, through a
 # connection named "Wildlife Dynamics". Its nest_id and nest_check events sit mostly in 2023-2024,
-# in Naboisho and Olkinyei Conservancy; it has no patrols then, so the patrol maps show only the
-# area outline. Needs the connection, so CI never runs it.
+# in Naboisho and Olkinyei Conservancy (not one of the four areas, so only Naboisho gets a
+# view); it has no patrols then, so the patrol maps show only the area outline. Needs the connection, so CI never runs it.
 mock:
   name: Mock data
   description: >-
@@ -30,16 +30,12 @@ mock:
     er_client_name:
       data_source:
         name: mock
-    report_areas:
-      values:
-        - Naboisho
-        - Mara Triangle
 
 wildlife-dynamics:
   name: Wildlife Dynamics, Q4 2023
   description: >-
     Live run on the Wildlife Dynamics test instance's nest checks, October to December 2023, in
-    Naboisho and Olkinyei Conservancy.
+    Naboisho.
   mock_io: false
   params:
     workflow_details:
@@ -56,8 +52,3 @@ wildlife-dynamics:
     er_client_name:
       data_source:
         name: Wildlife Dynamics
-    report_areas:
-      values:
-        - Naboisho
-        - Olkinyei Conservancy
-        - Mara Triangle

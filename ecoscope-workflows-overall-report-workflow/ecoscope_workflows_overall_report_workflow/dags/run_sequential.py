@@ -264,6 +264,12 @@ def main(params: dict[str, Any], validate_params_schema: bool = True):
         .partial(
             df=boundaries,
             column="Conservation Name",
+            values=[
+                "Maasai Mara National Reserve",
+                "Mara Triangle",
+                "Naboisho",
+                "Sand River Area Of Interest",
+            ],
             **(params.get("report_areas") or {}),
         )
         .call()

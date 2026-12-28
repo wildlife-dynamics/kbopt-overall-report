@@ -63,64 +63,6 @@
       ],
       "type": "object",
       "title": "Data Source"
-    },
-    "report_areas": {
-      "additionalProperties": false,
-      "properties": {
-        "values": {
-          "default": [
-            "Maasai Mara National Reserve",
-            "Mara Triangle",
-            "Naboisho",
-            "Sand River Area Of Interest"
-          ],
-          "description": "The areas to report on. Each gets its own view on the dashboard and its own Word report. Nests and patrols are placed in an area by their location.",
-          "items": {
-            "type": "string",
-            "enum": [
-              "Enarau",
-              "Enoonkishu Conservancy",
-              "Isaaten Conservancy",
-              "Kimana Sanctuary",
-              "Lemek",
-              "Maasai Mara National Reserve",
-              "Maasai Moran Conservation Area",
-              "Mara North",
-              "Mara Triangle",
-              "Mbokishi Conservation Area",
-              "Motorogi",
-              "Naboisho",
-              "Nashulai Conservancy",
-              "Nyakweri Kimintet CA",
-              "Nyakweri Oloirien CA",
-              "Olare Orok",
-              "Olarro North",
-              "Olarro South",
-              "Olchorro Conservancy",
-              "Olderkesi Conservancy",
-              "Olerai",
-              "Olkinyei Conservancy",
-              "Oloisukut",
-              "Oloosekin CA",
-              "Olpua Conservancy",
-              "Pardamat CA",
-              "Proposed Isinya conservancy",
-              "Proposed Muntoroben CA",
-              "Proposed Olderkesi Conservation Area",
-              "Sand River Area Of Interest",
-              "Siana",
-              "Transmara"
-            ]
-          },
-          "title": " ",
-          "type": "array",
-          "uniqueItems": true,
-          "minItems": 1
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Areas"
     }
   },
   "$defs": {
@@ -183,8 +125,7 @@
     "ui:order": [
       "workflow_details",
       "time_range",
-      "er_client_name",
-      "report_areas"
+      "er_client_name"
     ]
   },
   "additionalProperties": false

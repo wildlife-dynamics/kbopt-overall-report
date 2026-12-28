@@ -59,53 +59,6 @@ requirements:
     version: ==0.9.2
     channel: conda-forge
 
-rjsf-overrides:
-  properties:
-    report_areas.properties.values.title: " "
-    report_areas.properties.values.description: >-
-      The areas to report on. Each gets its own view on the dashboard and its own Word report.
-      Nests and patrols are placed in an area by their location.
-    report_areas.properties.values.uniqueItems: true
-    report_areas.properties.values.minItems: 1
-    report_areas.properties.values.default:
-      - Maasai Mara National Reserve
-      - Mara Triangle
-      - Naboisho
-      - Sand River Area Of Interest
-    report_areas.properties.values.items.enum:
-      - Enarau
-      - Enoonkishu Conservancy
-      - Isaaten Conservancy
-      - Kimana Sanctuary
-      - Lemek
-      - Maasai Mara National Reserve
-      - Maasai Moran Conservation Area
-      - Mara North
-      - Mara Triangle
-      - Mbokishi Conservation Area
-      - Motorogi
-      - Naboisho
-      - Nashulai Conservancy
-      - Nyakweri Kimintet CA
-      - Nyakweri Oloirien CA
-      - Olare Orok
-      - Olarro North
-      - Olarro South
-      - Olchorro Conservancy
-      - Olderkesi Conservancy
-      - Olerai
-      - Olkinyei Conservancy
-      - Oloisukut
-      - Oloosekin CA
-      - Olpua Conservancy
-      - Pardamat CA
-      - Proposed Isinya conservancy
-      - Proposed Muntoroben CA
-      - Proposed Olderkesi Conservation Area
-      - Sand River Area Of Interest
-      - Siana
-      - Transmara
-
 task-instance-defaults:
   skipif:
     conditions:
@@ -152,12 +105,18 @@ workflow:
       layer: null
       deserialize_json: false
 
+  # The report covers these four areas only; they are fixed here, not on the form.
   - name: Areas
     id: report_areas
     task: filter_row_values
     partial:
       df: ${{ workflow.boundaries.return }}
       column: Conservation Name
+      values:
+        - Maasai Mara National Reserve
+        - Mara Triangle
+        - Naboisho
+        - Sand River Area Of Interest
 
   # ==================== Areas as dashboard views ====================
   - name: Areas as regions

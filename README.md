@@ -61,11 +61,11 @@ In Ecoscope Desktop, add the workflow template from
 | Time Range | Since / Until | The reporting period, usually a quarter | required |
 | | Timezone | Times in the tables and the report are shown in this time zone | |
 | Data Source | Data Source | The EarthRanger connection to KBOPT's site | required |
-| Areas | (list) | The areas to report on. Each gets a dashboard view and a Word report | Maasai Mara National Reserve, Mara Triangle, Naboisho, Sand River Area Of Interest |
 
-The 32 areas, their boundaries, the species names and colours, the logo, the Word template and
-each area's introduction ship with the `ecoscope-workflows-ext-kbopt` package: nothing is
-downloaded during a run.
+The report covers four areas, fixed in the workflow and not on the form: Maasai Mara National
+Reserve, Mara Triangle, Naboisho and Sand River Area Of Interest. Their boundaries, the species
+names and colours, the logo, the Word template and each area's introduction ship with the
+`ecoscope-workflows-ext-kbopt` package: nothing is downloaded during a run.
 
 ## How nests are counted
 

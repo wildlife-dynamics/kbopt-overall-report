@@ -63,23 +63,6 @@
       ],
       "type": "object",
       "title": "Data Source"
-    },
-    "report_areas": {
-      "additionalProperties": false,
-      "properties": {
-        "values": {
-          "default": null,
-          "description": "The values to keep. If None, no filtering is applied.",
-          "items": {
-            "type": "string"
-          },
-          "title": "Values",
-          "type": "array"
-        }
-      },
-      "required": [],
-      "type": "object",
-      "title": "Areas"
     }
   },
   "$defs": {
@@ -142,8 +125,7 @@
     "ui:order": [
       "workflow_details",
       "time_range",
-      "er_client_name",
-      "report_areas"
+      "er_client_name"
     ]
   },
   "additionalProperties": false
